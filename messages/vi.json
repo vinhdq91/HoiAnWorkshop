@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "Hoi An workshop",
+    "description": "Nam châm ảnh, tranh vải Kinusaiga và workshop thủ công tại Hội An."
+  },
+  "nav": {
+    "magnets": "Nam châm ảnh",
+    "kinusaiga": "Kinusaiga",
+    "stories": "Chuyện kể",
+    "book": "Đặt lịch"
+  },
+  "hero": {
+    "title": "Nam châm ảnh và tranh vải Kinusaiga, làm thủ công tại Hội An",
+    "magnets": "Nam châm ảnh",
+    "kinusaiga": "Tranh và workshop Kinusaiga",
+    "stories": "Bài viết và chuyện kể",
+    "window": "Đóng hoặc mở cửa sổ",
+    "windowCursor": "Đóng / mở",
+    "magnetTile": "Ảnh của bạn thành nam châm",
+    "bookTile": "Đặt lịch workshop"
+  },
+  "marquee": {
+    "handmade": "Làm bằng tay",
+    "oldTown": "Phố cổ Hội An"
+  },
+  "fridge": {
+    "title": "Cầm một chiếc nam châm và ném thử",
+    "text": "Kéo, ném, xếp lại tuỳ thích. Thêm một tấm ảnh chuyến đi để thấy ngay nó thành nam châm. Ảnh chỉ nằm trên máy của bạn.",
+    "add": "Thêm ảnh của bạn",
+    "off": "Tắt lực hút",
+    "on": "Bật lực hút",
+    "tidy": "Xếp lại",
+    "cursor": "Kéo và ném",
+    "letter": "Chữ",
+    "yours": "Ảnh của bạn",
+    "added": "Đã gắn ảnh lên cửa tủ.",
+    "full": "Cửa tủ đã đủ 6 ảnh của bạn.",
+    "failed": "Không mở được ảnh này. Hãy thử tệp JPG hoặc PNG.",
+    "art": {
+      "lantern": "Đèn lồng",
+      "bridge": "Chùa Cầu",
+      "bike": "Xe đạp",
+      "boat": "Thuyền trên sông Hoài",
+      "bowl": "Cao lầu",
+      "street": "Phố cổ",
+      "coffee": "Cà phê phin"
+    }
+  },
+  "kinusaiga": {
+    "title": "Bức tranh bằng vải, không cần một mũi kim",
+    "carve": "Khắc đường nét",
+    "carveText": "Hình vẽ được rạch thành những rãnh mảnh trên tấm nền mềm.",
+    "choose": "Chọn vải",
+    "chooseText": "Mỗi mảng hình có màu và hoa văn riêng.",
+    "tuck": "Nhét vải vào rãnh",
+    "tuckText": "Mép vải được ấn vào rãnh, từng mảnh một, cho đến khi bức tranh hoàn chỉnh.",
+    "fabrics": "Thử đổi bộ vải",
+    "sunset": "Hoàng hôn",
+    "fullMoon": "Đêm rằm",
+    "morning": "Sáng sớm",
+    "cta": "Tự tay làm một bức",
+    "picture": "Tranh Kinusaiga: Chùa Cầu, Hội An"
+  },
+  "stories": {
+    "title": "Chuyện kể từ Hội An",
+    "previous": "Bài trước",
+    "next": "Bài sau",
+    "read": "Đọc",
+    "close": "Đóng"
+  },
+  "booking": {
+    "title": "Chọn một ngày, đến và tự tay làm",
+    "what": "Bạn muốn làm gì?",
+    "kinusaiga": "Workshop Kinusaiga",
+    "magnet": "Làm nam châm ảnh",
+    "day": "Ngày",
+    "time": "Giờ",
+    "people": "Số người",
+    "guests": "{count} người",
+    "reserve": "Giữ chỗ",
+    "done": "Hẹn gặp bạn ở Hội An",
+    "prototype": "Đây là bản thử nên chưa có lịch nào được gửi đi.",
+    "change": "Chọn lại"
+  },
+  "footer": {
+    "note": "Bản thử nghiệm. Hình minh hoạ, bài viết và khung giờ là nội dung mẫu. Địa chỉ, giờ mở cửa và liên hệ sẽ được bổ sung."
+  }
+}

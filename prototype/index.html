@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hoi An workshop</title>
+<meta name="claude:search" content="Homepage prototype for Hoi An workshop, a photo magnet and Kinusaiga fabric art studio in Hoi An. Visitors throw magnets around a fridge door, add their own photo, watch a fabric picture assemble on scroll, read stories and try a workshop booking. Mustard and deep green grid of rounded tiles, animated, in Vietnamese and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&family=Lemonada:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--deep:#12271e;--green:#1f3d30;--ground:#405a4f;--must:#e5a31b;--must2:#c98208;--cream:#f5ecda;--red:#b5341f;
+--sky1:#f0a43a;--sky2:#e07a3a;--sun:#f9e3ac;--roof:#1f3d30;--wall:#b5341f;--house:#e9b23c;--wat1:#2f6b66;--wat2:#1d4a4a;--boat:#3a2219;--lan:#d2452b;--pale:#f5ecda}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ground);color:var(--cream);font:400 16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h2{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+h3{font-weight:800;font-size:20px;line-height:1.25}
+a{color:inherit}svg{display:block}
+button,.btn{font:600 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;border:0;border-radius:99px;min-height:46px;padding:12px 22px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+button:hover,.btn:hover{transform:translateY(-2px) rotate(-1deg)}button:active,.btn:active{transform:scale(.95)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 3px var(--deep)}
+.red{background:var(--red);color:#fff}.dk{background:var(--deep);color:var(--cream)}.ol{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.in{max-width:1240px;margin:auto}
+.band{padding:clamp(56px,8vw,110px) max(4vw,16px)}
+.note{font-size:14px;opacity:.85}
+
+main{overflow-x:clip}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--ground);padding:10px max(4vw,16px)}
+header .in{display:flex;align-items:center;gap:8px 22px}
+header nav{display:flex;gap:22px;margin-right:auto;margin-left:10px}
+header nav a{text-decoration:none;font-weight:500;padding:10px 0;background:linear-gradient(var(--must),var(--must)) 0 80%/0 3px no-repeat;transition:background-size .3s}
+header nav a:hover{background-size:100% 3px}
+.home svg{width:40px;height:44px}
+.lang{display:flex;background:var(--deep);border-radius:99px;padding:3px}
+.lang button{min-height:40px;min-width:44px;padding:0 10px;background:none;color:var(--cream);font-size:14px}
+.lang button[aria-pressed=true]{background:var(--cream);color:var(--deep)}
+@media(max-width:760px){header nav{display:none}.home{margin-right:auto}}
+
+/* hero */
+.hero{padding:4px max(4vw,16px) 26px}
+.grid{display:grid;gap:12px;grid-template-columns:1.15fr 1fr .9fr 1.05fr 1.05fr;grid-template-areas:"a a a b b" "c d m b b";grid-template-rows:minmax(330px,1.35fr) minmax(220px,1fr);min-height:min(780px,calc(100svh - 92px));perspective:1400px}
+.tile{position:relative;overflow:hidden;border-radius:22px;text-decoration:none;display:block;box-shadow:0 10px 24px #0c1c1538;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.ready .tile{transition:transform .25s ease-out}
+.a{grid-area:a;background:var(--deep);padding:clamp(22px,3vw,42px);display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;align-content:center}
+.b{grid-area:b;background:var(--must);padding:0;min-height:430px;border-radius:22px}
+button.b:hover,button.b:active{transform:none}
+.b svg{position:absolute;inset:0;width:100%;height:100%}
+.c{grid-area:c;background:var(--must);color:var(--deep);min-height:220px}.d{grid-area:d;background:var(--deep);min-height:220px}.m{grid-area:m;background:var(--red);color:#fff;min-height:220px}
+.tile b.t{position:absolute;left:14px;bottom:14px;font-weight:800;font-size:17px;line-height:1.2;max-width:calc(100% - 28px)}
+.d b.t{background:var(--cream);color:var(--deep);padding:8px 12px;border-radius:12px}
+.d svg{position:absolute;height:112%;width:auto;left:50%;top:-4%;transform:translateX(-50%);transition:transform .6s}.d:hover svg{transform:translateX(-58%) scale(1.06)}
+.m svg{position:absolute;inset:8% 0 auto;margin:auto;height:68%}
+.wm{font:700 clamp(58px,6.8vw,104px)/1 Lemonada,"Arial Rounded MT Bold",cursive;letter-spacing:-.05em;color:var(--cream);white-space:nowrap;display:inline-block}
+.wm i{display:inline-block;width:.66em;height:.95em;vertical-align:-.14em;margin:0 .02em;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate}
+.wm i svg{width:100%;height:100%;overflow:visible}
+.wm small{display:block;font-size:.4em;letter-spacing:-.02em;color:var(--must);text-align:right;margin-top:.1em}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.a div{flex:1 1 225px}.a h1{font-size:clamp(21px,2.1vw,28px);line-height:1.3;font-weight:600}
+.a li a{display:flex;justify-content:space-between;text-decoration:none;padding:10px 0;border-bottom:1px solid #f5ecda40;transition:padding .25s,color .2s}.a li a:hover{padding-left:10px;color:var(--must)}
+.a ul{margin-top:12px}
+.fan{position:absolute;inset:0}.fan span{position:absolute;left:50%;top:10%;width:46%;max-width:130px;margin-left:-23%;background:#fff;padding:5px;border-radius:6px;box-shadow:0 5px 12px #3b250055;transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform:translateX(calc(var(--i)*26%)) rotate(calc(var(--i)*9deg))}
+.c:hover .fan span{transform:translateX(calc(var(--i)*52%)) translateY(calc(var(--i)*var(--i)*6%)) rotate(calc(var(--i)*15deg))}
+.shL,.shR{transition:transform 1.5s cubic-bezier(.5,0,.2,1.15)}
+.shL{transform-origin:150px 0;transform:scaleX(-.62)}.shR{transform-origin:350px 0;transform:scaleX(-.62)}
+.shut .shL,.shut .shR{transform:scaleX(1)}
+.sw{transform-box:fill-box;transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate}.sw:nth-child(2n){animation-duration:5.2s;animation-direction:alternate-reverse}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(4,1fr);grid-template-areas:"a a a a" "b b c c" "b b d m";grid-template-rows:auto 230px 230px;min-height:0}}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b b" "c c" "d m";grid-template-rows:auto 430px 230px 220px}.wm{font-size:clamp(54px,19vw,84px)}}
+
+/* marquee */
+.mq{background:var(--deep);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg) scale(1.02);margin:14px 0 -14px;position:relative;z-index:2}
+.mq div{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq span{font:800 clamp(24px,3.4vw,40px)/1.3 "Be Vietnam Pro",sans-serif;padding-right:28px;display:flex;align-items:center;gap:28px;white-space:nowrap}
+.mq svg{width:26px;height:38px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* fridge */
+.mag{background:var(--must);color:var(--deep)}
+.head{display:grid;grid-template-columns:1.1fr 1fr;gap:18px 48px;align-items:end;margin-bottom:28px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+.door{position:relative;height:560px;border-radius:40px;background:linear-gradient(100deg,#2f5b48,#1f3d30 45%,#193328);box-shadow:inset 0 0 0 5px #ffffff1c,inset 0 -26px 40px #0004,0 26px 0 -8px #a56a03,0 40px 40px #6b430055;overflow:hidden}
+.door::before{content:"";position:absolute;left:18px;top:32%;width:16px;height:36%;border-radius:12px;background:linear-gradient(90deg,#fff,#b9c2bd 50%,#75827b);box-shadow:6px 8px 8px #0006}
+.door::after{content:"Hoi An workshop";position:absolute;right:28px;bottom:18px;font:700 15px Lemonada,cursive;color:#f5ecda99}
+.mg{position:absolute;left:0;top:0;touch-action:none;cursor:grab;padding:0;min-height:0;background:none;border-radius:8px;will-change:transform;user-select:none;-webkit-user-select:none;transition:none}
+.mg:hover,.mg:active{transform:none}.mg:active{cursor:grabbing}
+.mg>span{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 5px #0007)}
+.ph{background:#fff;border-radius:8px;display:block;width:100%;height:100%;padding:5%;position:relative}
+.ph::after{content:"";position:absolute;inset:5%;background:linear-gradient(125deg,#fff8 0,#fff2 28%,transparent 29%);border-radius:4px}
+.ph svg,.ph img{width:100%;height:100%;object-fit:cover;border-radius:4px;display:block;pointer-events:none}
+.lt{font:700 54px/66px Lemonada,cursive;text-align:center}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}input[type=file]:focus-visible+.btn{outline:3px solid #fff;outline-offset:3px}
+
+/* kinusaiga */
+.kin{background:var(--deep);overflow-x:clip}
+.kg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px 60px;align-items:center}
+.kg svg{width:100%;height:auto;overflow:visible}
+.kg>div:first-child{position:relative;z-index:1}#board{pointer-events:none}
+.steps{margin:22px 0;display:grid;gap:14px}
+.steps li{padding:12px 16px;border-radius:14px;transition:background .4s,color .4s}.steps li.on{background:var(--must);color:var(--deep)}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px}.sets button{font-size:15px;padding:10px 16px;background:var(--green);color:var(--cream)}.sets button[aria-pressed=true]{background:var(--cream);color:var(--deep)}
+.pc{stroke:var(--deep);stroke-width:2.5;stroke-linejoin:round}.gr{fill:none;stroke:#8d6a41;stroke-width:2}
+@media(min-width:900px) and (min-height:640px){.pin .kin{height:270vh;padding-block:0}.pin .kin>.in{position:sticky;top:66px;height:calc(100vh - 66px);display:grid;align-items:center}}
+@media(max-width:899px){.kg{grid-template-columns:minmax(0,1fr)}}
+
+/* stories */
+.sto{background:var(--cream);color:var(--deep)}
+.row{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
+.arr{display:flex;gap:8px}.arr button{width:48px;padding:0}
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 24px;margin:0 -4px}
+.post{flex:0 0 min(296px,82vw);scroll-snap-align:start;background:var(--deep);color:var(--cream);border-radius:22px;padding:0;display:block;text-align:left;overflow:hidden;font-weight:400}
+.post:nth-child(even){background:var(--must);color:var(--deep)}
+.post .u{display:flex;align-items:center;gap:8px;padding:12px 16px;font-size:14px;font-weight:600}.post .u svg{width:24px;height:27px}
+.post>svg{width:100%;height:auto;transition:transform .5s}.post:hover>svg{transform:scale(1.05)}
+.post .x{padding:16px 18px 22px;display:block;position:relative;background:inherit}.post h3{display:block;margin-bottom:8px}
+dialog{border:0;padding:0;border-radius:24px;max-width:680px;width:calc(100% - 24px);max-height:88vh;background:var(--cream);color:var(--deep);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b1812d0}
+.lans{display:flex;align-items:start;gap:6px;background:var(--deep);padding:0 14px 8px;flex:none}.lans span{flex:1;border-top:2px solid #8d6a41;display:grid;justify-items:center}.lans svg{width:22px;height:34px;opacity:.28;transition:opacity .4s,filter .4s}.lans .lit svg{opacity:1;filter:drop-shadow(0 0 7px #ffb347)}
+.lans button{margin-top:8px;background:var(--cream);color:var(--deep);min-height:44px;padding:0 16px}
+.rd{overflow-y:auto;padding:0 0 40px}.rd>svg{width:100%;height:240px}.rd>div{padding:26px clamp(18px,5vw,48px) 0}.rd h2{font-size:34px;margin-bottom:16px}.rd p{margin-bottom:18px;font-size:17px;line-height:1.75}
+
+/* booking */
+.bk{background:var(--ground)}
+.bg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 60px;align-items:center}
+@media(max-width:860px){.bg{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:600;padding:0;margin-bottom:8px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{background:var(--deep);color:var(--cream);border-radius:14px;padding:10px 14px;font-size:15px}.ch button[aria-pressed=true]{background:var(--must);color:var(--deep)}
+.flip{perspective:1200px;min-height:430px;display:grid}.fl{display:grid;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,0,.2,1.2)}.fl.on{transform:rotateY(180deg)}
+.fc{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;background:var(--must);color:var(--deep);padding:30px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 34px #0c1c1550}
+.fc.bk2{transform:rotateY(180deg);background:var(--red);color:#fff}.fl:not(.on) .bk2,.fl.on .ft{visibility:hidden;transition:visibility 0s .45s}
+.fc svg{width:96px;height:106px}.fc strong{font-size:27px;line-height:1.2;font-weight:800}.fc hr{width:100%;border:0;border-top:3px dashed currentColor;opacity:.5;margin:4px 0}.fc .btn,.fc button{margin-top:auto}
+
+footer{background:var(--deep);padding:clamp(48px,7vw,90px) max(4vw,16px) 30px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:34px}
+footer ul{display:grid;gap:4px}footer li a{display:inline-block;padding:8px 0}
+footer .note{flex:1 0 100%;border-top:1px solid #f5ecda40;padding-top:18px}
+.wipe{position:fixed;inset:0;z-index:50;background:var(--must);transform:translateX(-101%);pointer-events:none;display:grid;place-items:center;color:var(--deep);visibility:hidden}.wipe svg{width:130px;height:143px}
+.cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;background:var(--cream);color:var(--deep);font-weight:600;font-size:14px;border-radius:99px;padding:8px 14px;margin:16px 0 0 14px;opacity:0;transition:opacity .2s}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<header><div class="in">
+  <a class="home" href="#top" aria-label="Hoi An workshop" data-mark></a>
+  <nav><a href="#magnet" data-en="Photo magnets">Nam châm ảnh</a><a href="#kinusaiga">Kinusaiga</a><a href="#stories" data-en="Stories">Chuyện kể</a></nav>
+  <div class="lang"><button id="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button id="en" aria-label="English" aria-pressed="false">EN</button></div>
+  <a class="btn red" href="#book" data-en="Book">Đặt lịch</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="in grid">
+  <div class="tile a">
+    <span class="wm" role="img" aria-label="Hoi An workshop" data-wm></span>
+    <div><h1 data-en="Photo magnets and Kinusaiga fabric art, handmade in Hoi An">Nam châm ảnh và tranh vải Kinusaiga, làm thủ công tại Hội An</h1>
+    <ul><li><a href="#magnet"><span data-en="Photo magnets">Nam châm ảnh</span><span aria-hidden="true">→</span></a></li><li><a href="#kinusaiga"><span data-en="Kinusaiga art and workshop">Tranh và workshop Kinusaiga</span><span aria-hidden="true">→</span></a></li><li><a href="#stories"><span data-en="Articles and stories">Bài viết và chuyện kể</span><span aria-hidden="true">→</span></a></li></ul></div>
+  </div>
+  <button class="tile b" id="win" aria-label="Đóng hoặc mở cửa sổ" data-enl="Open or close the window" data-cur="Đóng / mở|Open / close"></button>
+  <a class="tile c" href="#magnet"><span class="fan" id="fan"></span><b class="t" data-en="Your photo, now a magnet">Ảnh của bạn thành nam châm</b></a>
+  <a class="tile d" href="#kinusaiga"><span id="mini"></span><b class="t">Kinusaiga</b></a>
+  <a class="tile m" href="#book"><span data-mark="draw"></span><b class="t" data-en="Book a workshop">Đặt lịch workshop</b></a>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band mag" id="magnet"><div class="in">
+  <div class="head"><h2 data-en="Grab a magnet and throw it">Cầm một chiếc nam châm và ném thử</h2>
+  <div><p data-en="Drag, throw, rearrange. Add a photo from your trip to see it as a magnet straight away. It stays on your device.">Kéo, ném, xếp lại tuỳ thích. Thêm một tấm ảnh chuyến đi để thấy ngay nó thành nam châm. Ảnh chỉ nằm trên máy của bạn.</p>
+  <div class="acts"><input type="file" id="up" accept="image/*"><label class="btn red" for="up" data-en="Add your photo">Thêm ảnh của bạn</label><button class="dk" id="grav"></button><button class="ol" id="tidy" data-en="Tidy up">Xếp lại</button></div><p class="note" id="upmsg" role="status"></p></div></div>
+  <div class="door" id="door"></div>
+</div></section>
+
+<section class="band kin" id="kinusaiga"><div class="in"><div class="kg">
+  <div><h2 data-en="A picture made of fabric, with no sewing">Bức tranh bằng vải, không cần một mũi kim</h2>
+  <ol class="steps" id="steps">
+    <li><h3 data-en="Carve the lines">Khắc đường nét</h3><p data-en="The drawing is cut into a soft board as thin grooves.">Hình vẽ được rạch thành những rãnh mảnh trên tấm nền mềm.</p></li>
+    <li><h3 data-en="Choose the fabric">Chọn vải</h3><p data-en="Each shape gets its own colour and pattern.">Mỗi mảng hình có màu và hoa văn riêng.</p></li>
+    <li><h3 data-en="Tuck it in">Nhét vải vào rãnh</h3><p data-en="The edges are pressed into the grooves, piece by piece, until the picture is whole.">Mép vải được ấn vào rãnh, từng mảnh một, cho đến khi bức tranh hoàn chỉnh.</p></li>
+  </ol>
+  <p style="font-weight:600" data-en="Try another set of fabrics">Thử đổi bộ vải</p><div class="sets" id="sets"></div>
+  <a class="btn red" href="#book" data-en="Make one yourself">Tự tay làm một bức</a></div>
+  <div id="board"></div>
+</div></div></section>
+
+<section class="band sto" id="stories"><div class="in">
+  <div class="row"><h2 data-en="Stories from Hoi An">Chuyện kể từ Hội An</h2><div class="arr"><button class="dk" id="pv" aria-label="Bài trước" data-enl="Previous story">←</button><button class="dk" id="nx" aria-label="Bài sau" data-enl="Next story">→</button></div></div>
+  <div class="car" id="car" tabindex="0" role="region" aria-label="Chuyện kể" data-enl="Stories"></div>
+</div></section>
+
+<section class="band bk" id="book"><div class="in bg">
+  <div><h2 data-en="Pick a day, come and make something">Chọn một ngày, đến và tự tay làm</h2><div id="form"></div></div>
+  <div class="flip"><div class="fl" id="fl"><div class="fc ft" id="ft"></div><div class="fc bk2" id="bk2" role="status"></div></div></div>
+</div></section>
+</main>
+
+<footer><div class="in"><span class="wm" role="img" aria-label="Hoi An workshop" data-wm></span>
+<ul><li><a href="#magnet" data-en="Photo magnets">Nam châm ảnh</a></li><li><a href="#kinusaiga" data-en="Kinusaiga art and workshop">Tranh và workshop Kinusaiga</a></li><li><a href="#stories" data-en="Stories">Chuyện kể</a></li><li><a href="#book" data-en="Book a workshop">Đặt lịch workshop</a></li></ul>
+<p class="note" data-en="Prototype. Illustrations, articles and time slots are samples. Address, opening hours and contact details are still to be added.">Bản thử nghiệm. Hình minh hoạ, bài viết và khung giờ là nội dung mẫu. Địa chỉ, giờ mở cửa và liên hệ sẽ được bổ sung.</p></div></footer>
+
+<dialog id="dlg" aria-labelledby="dh"><div class="lans" id="lans"></div><div class="rd" id="rd" tabindex="0"></div></dialog>
+<div class="wipe" id="wipe" aria-hidden="true" data-mark></div><div class="cur" id="cur" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lang='vi';try{if(localStorage.haw_lang==='en')lang='en'}catch(e){}
+const L=(v,e)=>lang==='vi'?v:e;
+
+/* ---------- drawings ---------- */
+const lan=(x,y,s,c='#d2452b',k='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${k}"><path d="M0-34V-20M0 24V46" stroke="#e9b23c" stroke-width="2.5"/><ellipse rx="25" ry="21" fill="${c}"/><path d="M0-21C30-21 30 21 0 21C14 10 14-10 0-21" fill="#0003"/><path d="M0-21C-14-10-14 10 0 21M0-21V21" stroke="#fff5" stroke-width="1.5" fill="none"/><path d="M-9-23H9V-18H-9ZM-9 18H9V23H-9Z" fill="#e9b23c"/><path d="M-4 30H4L3 46H-3Z" fill="#e9b23c"/></g></g>`;
+const mark=(cls='')=>`<svg viewBox="0 0 200 220" class="${cls}" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="17"><path pathLength="1" stroke-width="10" d="M100 26V10"/><path pathLength="1" stroke-width="12" d="M78 32H122"/><path pathLength="1" stroke-width="22" d="M60 58C40 88 40 134 60 164"/><path pathLength="1" stroke-width="22" d="M140 58C160 88 160 134 140 164"/><path pathLength="1" stroke-width="20" d="M48 112C82 94 118 128 152 110"/><path pathLength="1" stroke-width="12" d="M78 190H122"/><path pathLength="1" stroke-width="10" d="M100 196V212"/></svg>`;
+const wm=`H<i><svg viewBox="-27 -36 54 84">${lan(0,0,1)}</svg></i>i An<small>workshop</small>`;
+const S=b=>`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${b}</svg>`;
+const ART={
+lantern:S(`<path fill="#173529" d="M0 0H200V200H0Z"/><circle cx="148" cy="48" r="25" fill="#f9e3ac"/><path d="M0 20Q100 58 200 14" stroke="#e9b23c" stroke-width="2" fill="none"/>${lan(62,104,1.55)}${lan(146,118,.95,'#e5a31b')}${lan(112,66,.55,'#2f7d74')}<path d="M0 186Q50 176 100 186T200 184V200H0Z" fill="#0d1f17"/>`),
+bridge:S(`<path fill="#f0b045" d="M0 0H200V200H0Z"/><circle cx="146" cy="52" r="27" fill="#f9e3ac"/><path d="M0 104L50 84L96 104L150 80L200 100V150H0Z" fill="#d8832f"/><path d="M0 146H200V200H0Z" fill="#2f6b66"/><path d="M42 92H158V142H42Z" fill="#b5341f"/><path d="M52 102H72V132H52ZM90 102H110V132H90ZM128 102H148V132H128Z" fill="#3a1712"/><path d="M66 60Q100 52 134 60L146 78H54Z" fill="#2a5241"/><path d="M36 78Q100 66 164 78L176 98Q100 84 24 98Z" fill="#1f3d30"/><path d="M8 152Q100 112 192 152V164Q100 128 8 164Z" fill="#7d5a3c"/><path d="M38 148H56V174H38ZM92 138H108V174H92ZM144 148H162V174H144Z" fill="#5a3d28"/><path d="M20 182H84M112 188H180" stroke="#f9e3ac88" stroke-width="3"/>`),
+boat:S(`<path fill="#123a42" d="M0 0H200V200H0Z"/><circle cx="54" cy="44" r="22" fill="#f9e3ac"/><path d="M0 92H200V74L176 62L150 76V66L124 52L98 68V80H60L40 68L0 80Z" fill="#0b262c"/><path d="M106 76H114V84H106ZM134 74H142V84H134ZM170 76H178V86H170ZM26 80H34V88H26Z" fill="#f3b33f"/><path d="M0 92H200V200H0Z" fill="#1f5c61"/><path d="M36 104H74M42 114H66M120 106H184M20 176H74M130 182H190" stroke="#f9e3ac88" stroke-width="3"/><path d="M22 134Q100 170 182 128L162 160Q100 178 46 160Z" fill="#5d321f"/><path d="M22 134Q100 170 182 128L178 136Q100 176 28 142Z" fill="#a8633a"/><path d="M78 146L86 112H108L116 146Z" fill="#e5a31b"/><path d="M70 114L97 92L124 114Z" fill="#f5ecda"/><path d="M97 92L124 114H104Z" fill="#d8c8a5"/>${lan(152,112,.55)}`),
+bowl:S(`<path fill="#b5341f" d="M0 0H200V200H0Z"/><path d="M0 138H200V200H0Z" fill="#8c2515"/><ellipse cx="104" cy="168" rx="72" ry="12" fill="#5f170c"/><path d="M28 92H172Q168 162 124 166H76Q32 162 28 92Z" fill="#f5ecda"/><path d="M120 92H172Q168 162 124 166H112Q140 140 120 92Z" fill="#dccbab"/><path d="M38 120Q100 140 162 120" stroke="#2f6b66" stroke-width="7" fill="none"/><ellipse cx="100" cy="92" rx="72" ry="20" fill="#7a4420"/><path d="M46 92Q62 72 78 92T110 90T146 92M56 98Q76 82 92 98T128 98M68 84Q90 72 112 84" stroke="#f3cf7c" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M106 76L136 80L130 94L102 88Z" fill="#c9683d"/><path d="M62 78Q52 60 72 62Q84 66 76 82Z" fill="#4c8a4a"/><path d="M116 84L186 22M126 88L194 34" stroke="#2a150d" stroke-width="5"/>`),
+bike:S(`<path fill="#e5a31b" d="M0 0H200V200H0Z"/><path d="M120 0H182V92H120Z" fill="#1f3d30"/><path d="M128 10H148V84H128ZM154 10H174V84H154Z" fill="#2f5b48"/><path d="M0 160H200V200H0Z" fill="#a3642a"/><g fill="none" stroke="#14261e" stroke-width="5"><circle cx="54" cy="140" r="30"/><circle cx="146" cy="140" r="30"/><path d="M54 140L78 96H128L146 140M78 96L100 140L128 96M54 140H100M72 84L78 96M122 78L128 96M112 76H132" stroke-linejoin="round"/></g><path d="M60 80H86V86H60Z" fill="#5d321f"/><path d="M128 82H166L160 108H134Z" fill="#c98d4b"/><g fill="#d8456b"><circle cx="136" cy="76" r="9"/><circle cx="150" cy="70" r="11"/><circle cx="162" cy="78" r="8"/></g>`),
+coffee:S(`<path fill="#2f6b66" d="M0 0H200V200H0Z"/><path d="M0 150H200V200H0Z" fill="#1d4a4a"/><ellipse cx="106" cy="172" rx="58" ry="10" fill="#123233"/><path d="M62 92H138L130 170H70Z" fill="#f5ecda"/><path d="M66 128H134L130 170H70Z" fill="#4a2617"/><path d="M68 152H132L130 170H70Z" fill="#f3dcae"/><path d="M116 92H138L130 170H114Z" fill="#0002"/><path d="M48 84H152V93H48Z" fill="#c9d0cc"/><path d="M72 44H128V84H72Z" fill="#e8ecea"/><path d="M108 44H128V84H108Z" fill="#a9b4ae"/><path d="M66 36H134V45H66Z" fill="#c9d0cc"/><circle cx="100" cy="31" r="6" fill="#14261e"/><path d="M100 96V122" stroke="#4a2617" stroke-width="3" stroke-dasharray="6 5"/>`),
+street:S(`<path fill="#f3c766" d="M0 0H200V200H0Z"/><circle cx="104" cy="60" r="24" fill="#fff3cf"/><path d="M0 52L76 78V176H0Z" fill="#e09a18"/><path d="M0 38L84 70L80 84L0 56Z" fill="#5a2c1d"/><path d="M200 44L128 76V176H200Z" fill="#c27c0c"/><path d="M200 28L120 68L124 82L200 48Z" fill="#43200f"/><path d="M14 96L38 100V176H14ZM52 102L66 104V176H52Z" fill="#1f3d30"/><path d="M158 100L186 94V176H158ZM138 104L148 102V176H138Z" fill="#173026"/><path d="M76 176H128L200 200H0Z" fill="#8e6a47"/><path d="M76 74Q104 96 126 76" stroke="#5a2c1d" stroke-width="2" fill="none"/>${lan(90,98,.4)}${lan(112,98,.4,'#2f7d74')}<path d="M88 176L96 132H112L120 176Z" fill="#fff"/><path d="M84 134L104 116L124 134Z" fill="#f5ecda"/><path d="M104 116L124 134H108Z" fill="#cdb98f"/>`)};
+$$('[data-mark]').forEach(e=>e.insertAdjacentHTML('afterbegin',mark(e.dataset.mark)));$$('[data-wm]').forEach(e=>e.innerHTML=wm);
+
+/* shuttered window */
+{const lou=x=>Array.from({length:13},(_,i)=>`<path d="M${x+12} ${196+i*20}h76v12h-76z" fill="#17332a"/><path d="M${x+12} ${196+i*20}h76v3h-76z" fill="#4b8069"/>`).join('');
+const sh=(k,x)=>`<g class="${k}"><path d="M${x} 180h100v284h-100z" fill="#285443"/>${lou(x)}<path d="M${x+1} 181h98v282h-98z" fill="none" stroke="#143026" stroke-width="3"/></g>`;
+const tiles=Array.from({length:17},(_,i)=>`<path d="M${i*32-22} 0h26v52a13 13 0 0 1-26 0z" fill="#8a3f25"/><path d="M${i*32-8} 0h12v52a13 13 0 0 1-12 12z" fill="#652a17"/>`).join('');
+const fl=[[470,545,24],[440,575,28],[488,590,30],[408,602,20],[462,612,26],[492,505,18],[420,560,15],[380,620,17],[482,470,12]].map(([x,y,r],i)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${i%2?'#d8456b':'#b92f57'}"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.4}" fill="#f07c9b"/>`).join('');
+$('win').innerHTML=`<svg viewBox="0 0 500 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="wl" x2="1" y2="1"><stop stop-color="#f3b935"/><stop offset="1" stop-color="#d48f0f"/></linearGradient><linearGradient id="nt" x2="0" y2="1"><stop stop-color="#0f2f3d"/><stop offset=".6" stop-color="#c9603a"/></linearGradient><clipPath id="wc"><path d="M150 180H350V464H150Z"/></clipPath></defs>
+<path fill="url(#wl)" d="M0 0H500V640H0Z"/><path d="M0 560Q120 530 250 566T500 548V640H0Z" fill="#b87607"/><path d="M30 300q40-20 60 10t-30 50q-50 0-30-60M390 110q40-10 60 20t-30 30q-50-10-30-50" fill="#fbd06a66"/>
+<path d="M0 60H500V92Q250 104 0 92Z" fill="#a8690466"/>${tiles}<path d="M0 0H500V14H0Z" fill="#43200f"/>
+<g clip-path="url(#wc)"><path fill="url(#nt)" d="M150 180H350V380H150Z"/><circle cx="296" cy="232" r="25" fill="#f9e3ac"/><path d="M150 350V316L176 300L206 318V306L240 288L276 308V322H306L330 306L350 316V362H150Z" fill="#1a2a2a"/><path d="M172 326h9v12h-9zM222 318h9v14h-9zM248 318h9v14h-9zM324 326h9v12h-9z" fill="#ffc64d"/><path d="M150 358H350V464H150Z" fill="#1f5c61"/><path d="M270 372h52M278 384h34M170 378h44M166 446h60M280 438h50" stroke="#f9c777" stroke-width="3"/><path d="M176 404Q232 430 300 400L284 424Q234 436 196 424Z" fill="#5d321f"/><path d="M220 412L227 388H243L250 412Z" fill="#b5341f"/><path d="M213 390L235 372L257 390Z" fill="#f5ecda"/>${lan(184,238,.62,'#d2452b','sw')}${lan(232,214,.46,'#e5a31b','sw')}</g>
+<path d="M144 174H356V470H144Z" fill="none" stroke="#143026" stroke-width="12"/><path d="M128 470H372V488H128Z" fill="#8a3f25"/><path d="M128 488H372L360 498H140Z" fill="#a86904"/>
+${sh('shL',150)}${sh('shR',250)}
+<path d="M0 108Q250 168 500 100" stroke="#43200f" stroke-width="3" fill="none"/>${lan(70,162,1.15,'#d2452b','sw')}${lan(430,156,1.2,'#2f7d74','sw')}${lan(250,164,.8,'#c43a22','sw')}
+<path d="M500 450Q450 520 372 622" stroke="#2c5a3c" stroke-width="7" fill="none"/>${fl}
+<g fill="none" stroke="#14261e" stroke-width="6"><circle cx="126" cy="572" r="44"/><circle cx="268" cy="572" r="44"/><path d="M126 572L162 506H240L268 572M162 506L196 572L240 506M126 572H196M152 488L162 506M230 478L240 506M214 474H246" stroke-linejoin="round"/></g><path d="M134 482H174V491H134Z" fill="#5d321f"/><path d="M240 484H298L288 522H250Z" fill="#b97b3c"/><path d="M244 496H294M248 509H291" stroke="#7d4d1e" stroke-width="3"/></svg>`;
+const w=$('win');w.onclick=()=>w.classList.toggle('shut');if(!calm){w.classList.add('shut');setTimeout(()=>w.classList.remove('shut'),1300)}}
+$('fan').innerHTML=['boat','lantern','bridge'].map((k,i)=>`<span style="--i:${i-1}">${ART[k]}</span>`).join('');
+
+/* fabric picture */
+const P=(id,v,w,h,m)=>`<pattern id="f-${id}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><path d="M0 0H${w}V${h}H0Z" fill="var(--${v})"/>${m}</pattern>`,ln=(d,w=1.5,c='#fff5')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const wave=ln('M0 12a12 12 0 0 1 24 0M5 12a7 7 0 0 1 14 0M-12 24a12 12 0 0 1 24 0M12 24a12 12 0 0 1 24 0M-7 24a7 7 0 0 1 14 0M17 24a7 7 0 0 1 14 0');
+$('defs').innerHTML=`<defs>${P('s1','sky1',26,26,'<circle cx="7" cy="7" r="2.5" fill="#fff6"/><circle cx="20" cy="20" r="2.5" fill="#fff6"/>')+P('s2','sky2',28,28,ln('M0 14L14 0L28 14L14 28ZM14 0V28M0 14H28'))+P('sun','sun',14,14,ln('M0 14L14 0',2,'#e5a31b66'))+P('roof','roof',18,12,ln('M0 0q9 12 18 0',2,'#fff4'))+P('wall','wall',16,16,ln('M0 8H16M8 0V16',2,'#f9c77766'))+P('house','house',20,20,'<path d="M10 4l3 6-3 6-3-6z" fill="#fff6"/>')+P('w1','wat1',24,24,wave)+P('w2','wat2',24,24,wave)+P('boat','boat',10,10,ln('M0 5H10',2,'#fff3'))+P('lan','lan',12,12,ln('M6 0V12',2,'#ffd27a77'))+P('pale','pale',12,12,'<circle cx="6" cy="6" r="1.8" fill="#b5341f66"/>')}</defs>`;
+const PC=[['M0 0H220L180 130L0 150Z','s1'],['M220 0H420L440 120L180 130Z','s2'],['M420 0H600V140L440 120Z','s1'],['M0 150L180 130L200 300H0Z','s2'],['M180 130L440 120L420 300H200Z','s1'],['M440 120L600 140V300H420Z','s2'],
+['M0 292H300V348L0 352Z','w1'],['M300 292H600V346L300 348Z','w2'],['M0 352L210 349L250 405L0 400Z','w2'],['M210 349L430 347L400 405H250Z','w1'],['M430 347L600 346V402L400 405Z','w2'],['M0 400L320 405V460H0Z','w1'],['M320 405L600 402V460H320Z','w2'],
+['M470 34A58 58 0 0 1 470 150Z','sun'],['M470 34A58 58 0 0 0 470 150Z','pale'],
+['M0 196H92V306H0Z','house'],['M0 158L86 166L112 200H0Z','roof'],['M26 226H62V306H26Z','roof'],['M512 204H600V306H512Z','house'],['M488 208L520 170L600 164V208Z','roof'],['M544 232H578V306H544Z','wall'],
+['M186 218L262 208V292H186Z','wall'],['M262 208H338V284H262Z','pale'],['M338 208L414 218V292H338Z','wall'],['M240 150Q300 138 360 150L382 184H218Z','roof'],['M184 182Q300 166 416 182L440 220Q300 198 160 220Z','roof'],
+['M170 300L216 288V352H170Z','boat'],['M278 272H322V350H278Z','boat'],['M384 288L430 300V350H384Z','boat'],['M110 302Q300 232 490 302V324Q300 256 110 324Z','house'],
+['M56 384Q130 420 220 380L198 414Q130 434 78 414Z','boat'],['M116 396L124 372H154L164 394Q140 402 116 396Z','wall'],['M104 376L139 346L174 376Z','pale'],
+['M100 36C58 44 58 108 100 116Z','lan'],['M100 36C142 44 142 108 100 116Z','wall'],['M84 24H116V38H84Z','sun'],['M84 114H116V126H84Z','sun'],['M94 126H106L110 160H90Z','sun']];
+const pic=()=>PC.map(([d,f])=>`<path class="pc" d="${d}" fill="url(#f-${f})"/>`).join('');
+$('mini').innerHTML=`<svg viewBox="0 0 600 460" aria-hidden="true">${pic()}</svg>`;
+$('board').innerHTML=`<svg viewBox="-24 -24 648 508" role="img" aria-label="Kinusaiga: Chùa Cầu, Hội An"><rect x="-24" y="-24" width="648" height="508" rx="18" fill="#8d6a41"/><path d="M0 0H600V460H0Z" fill="#d9bd8c"/>${PC.map(p=>`<path class="gr" d="${p[0]}"/>`).join('')}${pic()}</svg>`;
+const SETS=[['Hoàng hôn','Sunset',{}],['Đêm rằm','Full moon night',{sky1:'#1c3a5e',sky2:'#142c4a',sun:'#fff4cf',roof:'#0e2430',wall:'#8e2a3a',house:'#c98a2a',wat1:'#1d5568',wat2:'#123d50',lan:'#ef6a35',pale:'#f3d9a0'}],['Sáng sớm','Early morning',{sky1:'#f7c8b4',sky2:'#a9d3cf',sun:'#f2754f',roof:'#356b5c',wall:'#d95f4c',house:'#f5cf6b',wat1:'#6fb3ad',wat2:'#458f8d',lan:'#e2503f',pale:'#fff7e6'}]];
+let set=0;
+const sets=()=>{$('sets').innerHTML=SETS.map((s,i)=>`<button id="set${i}" data-i="${i}" aria-pressed="${i===set}">${L(s[0],s[1])}</button>`).join('')};
+const useSet=i=>{set=i;for(const k of Object.keys(SETS[1][2])){const v=SETS[i][2][k];v?document.documentElement.style.setProperty('--'+k,v):document.documentElement.style.removeProperty('--'+k)}sets()};
+$('sets').onclick=e=>{const b=e.target.closest('button');if(b){useSet(+b.dataset.i);$('set'+set).focus();if(window.gsap&&!calm)gsap.fromTo('#board svg',{rotation:-1.5},{rotation:0,duration:.8,ease:'elastic.out(1.4,.4)'})}};
+
+/* ---------- fridge ---------- */
+const door=$('door'),mags=[];let W=0,H=560,fall=false,seen=true;
+const M=window.Matter,eng=M&&M.Engine.create({gravity:{x:0,y:0}});let walls=[];
+const homes=()=>{const w=W>=700;return{s:Math.max(88,Math.min(150,W*.15)),p:w?[[.2,.24,-6],[.42,.23,4],[.64,.25,-3],[.86,.24,6],[.28,.78,5],[.54,.79,-5],[.79,.76,3]]:[[.25,.14,-5],[.55,.13,4],[.84,.15,-3],[.25,.34,4],[.55,.35,-4],[.84,.33,5],[.32,.74,-4]],l:w?[.36,.44,.5,.6,.68]:[.22,.38,.5,.68,.85],ly:w?.51:.54}};
+const home=m=>{const h=homes();if(m.k==='l')return[h.l[m.i]*W,h.ly*H,[-8,5,-4,7,-6][m.i]];if(m.k==='p'){const p=h.p[m.i];return[p[0]*W,p[1]*H,p[2]]}return[(W>=700?.41:.72)*W+m.i*14,.75*H+m.i*8,m.i%2?6:-6]};
+const draw=m=>{m.el.style.transform=`translate(${m.x-m.w/2}px,${m.y-m.h/2}px) rotate(${m.r}rad)`};
+const put=m=>{const[x,y,r]=home(m);m.x=x;m.y=y;m.r=r*Math.PI/180;if(m.b){M.Body.setPosition(m.b,{x,y});M.Body.setAngle(m.b,m.r);M.Body.setVelocity(m.b,{x:0,y:0});M.Body.setAngularVelocity(m.b,0)}draw(m)};
+const size=m=>{const s=m.k==='l'?[W>=700?62:48,66]:[homes().s,homes().s];[m.w,m.h]=s;m.el.style.width=s[0]+'px';m.el.style.height=s[1]+'px';
+ if(M){if(m.b)M.Composite.remove(eng.world,m.b);m.b=M.Bodies.rectangle(0,0,s[0],s[1],{restitution:.35,friction:.3,frictionAir:fall?.01:.11,density:.002,chamfer:{radius:8}});M.Composite.add(eng.world,m.b)}};
+const add=(k,i,node,vi,en)=>{const el=document.createElement('button');el.className='mg';el.dataset.cur='Kéo và ném|Drag and throw';const sp=document.createElement('span');sp.append(node);el.append(sp);el.ariaLabel=L(vi,en);const m={k,i,el,vi,en};door.append(el);mags.push(m);
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);const b=door.getBoundingClientRect();m.dx=e.clientX-b.left-m.x;m.dy=e.clientY-b.top-m.y;m.tx=m.x;m.ty=m.y;m.drag=true;el.style.zIndex=++z};
+ el.onpointermove=e=>{if(!m.drag)return;const b=door.getBoundingClientRect();m.tx=Math.max(20,Math.min(W-20,e.clientX-b.left-m.dx));m.ty=Math.max(20,Math.min(H-20,e.clientY-b.top-m.dy));if(!M){m.x=m.tx;m.y=m.ty;draw(m)}};
+ el.onpointerup=el.onpointercancel=()=>{m.drag=false};
+ el.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();if(m.b)M.Body.setVelocity(m.b,{x:d[0]*7,y:d[1]*7});else{m.x+=d[0]*20;m.y+=d[1]*20;draw(m)}};return m};
+let z=1;
+const frame=h=>{const s=document.createElement('span');s.className='ph';typeof h==='string'?s.innerHTML=h:s.append(h);return s};
+[['lantern','Đèn lồng','Lanterns'],['bridge','Chùa Cầu','Japanese Covered Bridge'],['bike','Xe đạp','Bicycle'],['boat','Thuyền trên sông Hoài','Boat on the Hoai river'],['bowl','Cao lầu','Cao lau noodles'],['street','Phố cổ','Old town street'],['coffee','Cà phê phin','Drip coffee']].forEach((a,i)=>add('p',i,frame(ART[a[0]]),a[1],a[2]));
+[...'HỘIAN'].forEach((c,i)=>{const s=document.createElement('span');s.className='lt';s.style.color=['#e5a31b','#f5ecda','#ef6a4a','#7cc4b4','#e5a31b'][i];s.style.display='block';s.textContent=c;add('l',i,s,'Chữ '+c,'Letter '+c)});
+const lay=()=>{const w=door.clientWidth;if(w===W||!w)return;W=w;if(M){M.Composite.remove(eng.world,walls);const o={isStatic:true};walls=[M.Bodies.rectangle(W/2,-100,W+400,200,o),M.Bodies.rectangle(W/2,H+100,W+400,200,o),M.Bodies.rectangle(-100,H/2,200,H+400,o),M.Bodies.rectangle(W+100,H/2,200,H+400,o)];M.Composite.add(eng.world,walls)}mags.forEach(m=>{size(m);put(m)})};
+const ro=new ResizeObserver(lay);ro.observe(door);lay();
+const gl=()=>{$('grav').textContent=fall?L('Bật lực hút','Magnetism on'):L('Tắt lực hút','Magnetism off')};
+const pull=on=>{fall=!on;if(eng){eng.gravity.y=on?0:1;mags.forEach(m=>{m.b.frictionAir=on?.11:.01;if(!on)M.Body.setAngularVelocity(m.b,(Math.random()-.5)*.08)})}gl()};
+const tidy=()=>{pull(true);if(!window.gsap||calm)return mags.forEach(put);mags.forEach((m,i)=>{const[x,y,r]=home(m);m.fly=true;m.r=Math.atan2(Math.sin(m.r),Math.cos(m.r));gsap.to(m,{x,y,r:r*Math.PI/180,duration:.6,delay:i*.03,ease:'back.out(1.5)',overwrite:true,onUpdate:()=>draw(m),onComplete:()=>{m.fly=false;put(m)}})})};
+$('tidy').onclick=tidy;$('grav').onclick=()=>fall?tidy():pull(false);if(!M)$('grav').hidden=true;
+const pop=m=>{if(window.gsap&&!calm)gsap.from(m.el.firstChild,{scale:1.7,rotation:14,duration:.55,ease:'bounce.out'})};
+let ups=0;$('up').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const im=new Image();im.alt='';im.onload=()=>{if(ups>=6){$('upmsg').textContent=L('Cửa tủ đã đủ 6 ảnh của bạn.','The door already holds 6 of your photos.');return}const m=add('u',ups++,frame(im),'Ảnh của bạn','Your photo');size(m);put(m);m.el.style.zIndex=++z;pop(m);$('upmsg').textContent=L('Đã gắn ảnh lên cửa tủ.','Your photo is on the fridge.')};im.onerror=()=>{$('upmsg').textContent=L('Không mở được ảnh này. Hãy thử tệp JPG hoặc PNG.','This photo could not be opened. Try a JPG or PNG.')};im.src=URL.createObjectURL(f)};
+let first=true;const io=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen&&first){first=false;if(window.gsap&&!calm)mags.forEach((m,i)=>gsap.from(m.el.firstChild,{scale:1.8,rotation:i%2?22:-22,duration:.6,delay:i*.06,ease:'bounce.out'}))}},{threshold:.15});io.observe(door);
+if(M){let last=0;const tick=t=>{requestAnimationFrame(tick);if(!seen||t-last<15)return;last=t;mags.forEach(m=>{if(m.drag)M.Body.setVelocity(m.b,{x:(m.tx-m.b.position.x)*.35,y:(m.ty-m.b.position.y)*.35})});M.Engine.update(eng,16.67);mags.forEach(m=>{if(m.fly)return;const p=m.b.position;if(p.x<-20||p.y<-20||p.x>W+20||p.y>H+20)return put(m);m.x=p.x;m.y=p.y;m.r=m.b.angle;draw(m)})};requestAnimationFrame(tick)}
+
+/* ---------- stories ---------- */
+const ST=[
+{a:'bridge',t:['Chùa Cầu và dấu chân người Nhật','The bridge Japanese merchants left behind'],p:[['Vào khoảng đầu thế kỷ 17, khi Hội An là một thương cảng nhộn nhịp, các thương nhân Nhật Bản đã góp tiền dựng một cây cầu có mái che bắc qua con lạch nhỏ.','Around the early 17th century, when Hoi An was a busy trading port, Japanese merchants paid for a roofed bridge across a small creek.'],['Cây cầu nối khu phố của người Nhật với khu phố của người Hoa. Ngày nay bạn có thể thấy hình Chùa Cầu trên tờ tiền 20.000 đồng.','It joined the Japanese quarter to the Chinese one. Today you can find it printed on the 20,000 dong note.'],['Kinusaiga cũng đến từ Nhật Bản. Làm một bức tranh vải về Chùa Cầu ngay tại Hội An là cách để hai câu chuyện gặp nhau.','Kinusaiga comes from Japan too. Making a fabric picture of the bridge here in Hoi An lets the two stories meet.']]},
+{a:'lantern',t:['Đêm rằm, phố cổ tắt đèn điện','The night the old town switches off'],p:[['Vào đêm 14 âm lịch hằng tháng, nhiều nhà trong phố cổ tắt đèn điện và thắp đèn lồng.','On the 14th night of each lunar month, many houses in the old town turn off electric lights and glow with lanterns instead.'],['Mặt sông Hoài đầy những ngọn hoa đăng. Nếu muốn chụp ảnh, hãy đến lúc trời vừa sập tối, khi bầu trời còn xanh và đèn đã sáng.','Candle lanterns drift along the Hoai river. For photos, come just after sunset, while the sky is still blue and the lanterns are already lit.'],['Lịch âm thay đổi so với lịch dương, nên hãy kiểm tra ngày trước khi lên kế hoạch.','Lunar dates move against the ordinary calendar, so check the date before you plan your trip.']]},
+{a:'street',t:['Chọn ảnh nào để làm nam châm?','Which photo makes a good magnet?'],p:[['Nam châm rất nhỏ, nên ảnh càng đơn giản càng đẹp. Một khuôn mặt, một chiếc đèn lồng, một cánh cửa là đủ.','A magnet is small, so simple photos win. One face, one lantern or one doorway is plenty.'],['Hãy chừa khoảng trống quanh chủ thể để khi cắt vuông không bị mất chi tiết.','Leave space around the subject so a square crop does not cut anything off.'],['Ảnh hơi sáng thường in đẹp hơn ảnh tối. Gửi ảnh gốc thay vì ảnh chụp màn hình để hình được nét.','Slightly bright photos usually print better than dark ones. Send the original file, not a screenshot, to keep it sharp.']]},
+{a:'bowl',t:['Một ngày ở Hội An, bắt đầu từ bát cao lầu','One day in Hoi An, starting with cao lau'],p:[['Buổi sáng, hãy ăn một bát cao lầu: sợi mì dày và dai, vài lát thịt xá xíu, rau sống và một ít nước đậm đà.','Start with a bowl of cao lau: thick chewy noodles, slices of pork, fresh greens and a little rich broth.'],['Buổi trưa trời nắng, đây là lúc hợp lý để ngồi trong nhà và làm một món đồ bằng tay.','Midday is hot, which makes it a good time to sit indoors and make something by hand.'],['Chiều xuống, đạp xe dọc bờ sông, rồi quay lại phố khi những chiếc đèn lồng bắt đầu sáng.','Late in the day, cycle along the river, then come back to town as the lanterns start to light up.']]}];
+const li=()=>lang==='vi'?0:1;
+const cards=()=>{$('car').innerHTML=ST.map((s,i)=>`<button class="post" id="st${i}" data-i="${i}" data-cur="Đọc|Read"><span class="u">${mark()}hoianworkshop</span>${ART[s.a]}<span class="x"><h3>${s.t[li()]}</h3>${s.p[0][li()].split('. ')[0].replace(/\.$/,'')}.</span></button>`).join('')};
+let open=-1;
+const read=i=>{open=i;const s=ST[i];$('rd').innerHTML=ART[s.a]+`<div><h2 id="dh">${s.t[li()]}</h2>${s.p.map(p=>`<p>${p[li()]}</p>`).join('')}<a class="btn red" href="#book" id="rb">${L('Đặt lịch workshop','Book a workshop')}</a></div>`;
+$('lans').innerHTML=Array.from({length:7},()=>`<span><svg viewBox="-27 -36 54 84">${lan(0,0,1)}</svg></span>`).join('')+`<button id="cl">${L('Đóng','Close')}</button>`;if(!$('dlg').open)$('dlg').showModal();$('rd').scrollTop=0;lit();$('cl').onclick=$('rb').onclick=()=>$('dlg').close()};
+const lit=()=>{const r=$('rd'),m=r.scrollHeight-r.clientHeight,q=m<4?1:r.scrollTop/m;[...$('lans').querySelectorAll('span')].forEach((s,i)=>s.classList.toggle('lit',i<=q*6.05))};
+$('rd').onscroll=lit;$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('car').onclick=e=>{const b=e.target.closest('.post');if(b)read(+b.dataset.i)};
+const mv=d=>$('car').scrollBy({left:d*314,behavior:calm?'auto':'smooth'});$('pv').onclick=()=>mv(-1);$('nx').onclick=()=>mv(1);
+$('car').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();mv(e.key==='ArrowRight'?1:-1)}};
+
+/* ---------- booking ---------- */
+const bk={w:0,d:0,t:1,n:2},WS=[['Workshop Kinusaiga','Kinusaiga workshop'],['Làm nam châm ảnh','Photo magnet making']],TM=['9:00','14:00','17:00'];
+const day=i=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+1+i);return d},df=(i,o)=>new Intl.DateTimeFormat(L('vi-VN','en-GB'),o).format(day(i));
+const form=()=>{const g=(k,vi,en,o)=>`<fieldset><legend>${L(vi,en)}</legend><div class="ch">${o.map((x,i)=>`<button id="${k}${i}" data-k="${k}" data-v="${k==='n'?i+1:i}" aria-pressed="${bk[k]===(k==='n'?i+1:i)}">${x}</button>`).join('')}</div></fieldset>`;
+$('form').innerHTML=g('w','Bạn muốn làm gì?','What would you like to make?',WS.map(w=>w[li()]))+g('d','Ngày','Day',Array.from({length:7},(_,i)=>df(i,{weekday:'short',day:'numeric',month:'numeric'})))+g('t','Giờ','Time',TM)+g('n','Số người','People',[1,2,3,4,5,6]);
+const sum=`<strong>${WS[bk.w][li()]}</strong><hr><span>${df(bk.d,{weekday:'long',day:'numeric',month:'long'})}<br>${TM[bk.t]}<br>${bk.n} ${L('người',bk.n>1?'people':'person')}</span>`;
+$('ft').innerHTML=mark()+sum+`<button class="dk" id="go">${L('Giữ chỗ','Reserve')}</button>`;
+$('bk2').innerHTML=mark()+`<strong>${L('Hẹn gặp bạn ở Hội An','See you in Hoi An')}</strong><hr><span>${WS[bk.w][li()]}, ${df(bk.d,{day:'numeric',month:'numeric'})}, ${TM[bk.t]}</span><span class="note">${L('Đây là bản thử nên chưa có lịch nào được gửi đi.','This is a prototype, so no booking has been sent.')}</span><button class="ol" id="back">${L('Chọn lại','Change')}</button>`;
+$('go').onclick=()=>{$('fl').classList.add('on');$('back').focus({preventScroll:true})};$('back').onclick=()=>{$('fl').classList.remove('on');$('go').focus({preventScroll:true})}};
+$('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;bk[b.dataset.k]=+b.dataset.v;$('fl').classList.remove('on');form();$(b.id).focus({preventScroll:true})};
+
+/* ---------- language ---------- */
+$$('[data-en]').forEach(e=>e.dataset.vi=e.textContent);$$('[data-enl]').forEach(e=>e.dataset.vil=e.ariaLabel);
+const say=()=>{document.documentElement.lang=lang;$$('[data-en]').forEach(e=>e.textContent=lang==='vi'?e.dataset.vi:e.dataset.en);$$('[data-enl]').forEach(e=>e.ariaLabel=lang==='vi'?e.dataset.vil:e.dataset.enl);
+$('vi').ariaPressed=String(lang==='vi');$('en').ariaPressed=String(lang==='en');mags.forEach(m=>m.el.ariaLabel=L(m.vi,m.en));$('upmsg').textContent='';
+const t=[L('Nam châm ảnh','Photo magnets'),'Kinusaiga',L('Làm bằng tay','Made by hand'),L('Phố cổ Hội An','Hoi An old town')].map(x=>`<span>${x}<svg viewBox="-27 -36 54 84">${lan(0,0,1)}</svg></span>`).join('');$('mq').innerHTML=t.repeat(4);gl();sets();cards();form();if(window.ScrollTrigger)ScrollTrigger.refresh()};
+const to=async l=>{if(l===lang)return;const go=()=>{lang=l;try{localStorage.haw_lang=l}catch(e){}say()};if(calm||!$('wipe').animate)return go();const w=$('wipe'),o={duration:380,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'};w.style.visibility='visible';await w.animate({transform:['translateX(-101%)','none']},o).finished;go();await w.animate({transform:['none','translateX(101%)']},{...o,delay:120}).finished;w.style.visibility=''};
+$('vi').onclick=()=>to('vi');$('en').onclick=()=>to('en');
+
+/* ---------- motion ---------- */
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(fine){const c=$('cur');addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-cur]');c.style.opacity=t?1:0;if(t){c.textContent=t.dataset.cur.split('|')[li()];c.style.transform=`translate(${Math.min(e.clientX,innerWidth-150)}px,${e.clientY}px)`}},{passive:true})}
+if(fine&&!calm)$$('.tile').forEach(t=>{t.onpointermove=e=>{const b=t.getBoundingClientRect();t.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*7+'deg');t.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*7+'deg')};t.onpointerleave=()=>{t.style.removeProperty('--rx');t.style.removeProperty('--ry')}});
+say();
+const ready=()=>document.body.classList.add('ready');
+if(window.gsap&&!calm){
+ gsap.from('.tile',{x:i=>[-260,320,-200,60,180][i],y:i=>[-160,-120,260,320,280][i],rotation:i=>[-7,8,-14,10,-9][i],scale:1.15,duration:.85,stagger:.09,ease:'back.out(1.3)',clearProps:'transform',onComplete:ready});
+ gsap.fromTo('.m .draw path',{strokeDasharray:'1 1.2',strokeDashoffset:1.1},{strokeDashoffset:0,duration:.5,stagger:.22,delay:.9,ease:'power1.inOut',onComplete(){gsap.set('.m .draw path',{clearProps:'all'})}});
+ if(window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);document.body.classList.add('pin');
+  const st=$$('#steps li'),pcs=$$('#board .pc').slice(6),mm=gsap.matchMedia(),rnd=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
+  const build=trg=>{const tl=gsap.timeline({scrollTrigger:{...trg,scrub:.6,onUpdate:s=>st.forEach((l,i)=>l.classList.toggle('on',i===Math.min(2,Math.floor(s.progress*3))))}});
+   pcs.forEach((p,i)=>tl.from(p,{x:(rnd(i)-.5)*(innerWidth<900?420:620),y:(rnd(i+50)-.5)*(innerWidth<900?300:520),rotation:(rnd(i+99)-.5)*200,transformOrigin:'50% 50%',duration:1,ease:'power2.inOut'},i*.16));tl.to({},{duration:.8});st[0].classList.add('on')};
+  mm.add('(min-width:900px) and (min-height:640px)',()=>build({trigger:'.kin',start:'top 40%',end:'bottom bottom'}));
+  mm.add('(max-width:899px),(max-height:639px)',()=>build({trigger:'#board',start:'top 95%',end:'center 45%'}));
+  document.fonts?.ready.then(()=>ScrollTrigger.refresh())}
+}else ready();
+
+/* keep choices across a new version */
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({lang,set,bk}));
+const boot=d=>{if(!d||!d.bk)return;lang=d.lang==='en'?'en':'vi';Object.assign(bk,d.bk);useSet(d.set|0);say()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>

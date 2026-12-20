@@ -1,0 +1,24 @@
+footer {
+  background: var(--deep);
+  padding: clamp(48px, 7vw, 90px) max(4vw, 16px) 30px;
+}
+footer .in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 34px;
+}
+footer ul {
+  display: grid;
+  gap: 4px;
+}
+footer li a {
+  display: inline-block;
+  padding: 8px 0;
+}
+footer .note {
+  flex: 1 0 100%;
+  border-top: 1px solid #f5ecda40;
+  padding-top: 18px;
+}

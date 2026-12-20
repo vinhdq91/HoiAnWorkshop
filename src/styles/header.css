@@ -1,0 +1,58 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ground);
+  padding: 10px max(4vw, 16px);
+}
+header .in {
+  display: flex;
+  align-items: center;
+  gap: 8px 22px;
+}
+header nav {
+  display: flex;
+  gap: 22px;
+  margin-right: auto;
+  margin-left: 10px;
+}
+header nav a {
+  text-decoration: none;
+  font-weight: 500;
+  padding: 10px 0;
+  background: linear-gradient(var(--must), var(--must)) 0 80%/0 3px no-repeat;
+  transition: background-size 0.3s;
+}
+header nav a:hover {
+  background-size: 100% 3px;
+}
+.home svg {
+  width: 40px;
+  height: 44px;
+}
+.lang {
+  display: flex;
+  background: var(--deep);
+  border-radius: 99px;
+  padding: 3px;
+}
+.lang button {
+  min-height: 40px;
+  min-width: 44px;
+  padding: 0 10px;
+  background: none;
+  color: var(--cream);
+  font-size: 14px;
+}
+.lang button[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--deep);
+}
+@media (max-width: 760px) {
+  header nav {
+    display: none;
+  }
+  .home {
+    margin-right: auto;
+  }
+}

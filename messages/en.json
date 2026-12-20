@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "title": "Hoi An workshop",
+    "description": "Photo magnets, Kinusaiga fabric art and hands-on workshops in Hoi An."
+  },
+  "nav": {
+    "magnets": "Photo magnets",
+    "kinusaiga": "Kinusaiga",
+    "stories": "Stories",
+    "book": "Book"
+  },
+  "hero": {
+    "title": "Photo magnets and Kinusaiga fabric art, handmade in Hoi An",
+    "magnets": "Photo magnets",
+    "kinusaiga": "Kinusaiga art and workshop",
+    "stories": "Articles and stories",
+    "window": "Open or close the window",
+    "windowCursor": "Open / close",
+    "magnetTile": "Your photo, now a magnet",
+    "bookTile": "Book a workshop"
+  },
+  "marquee": {
+    "handmade": "Made by hand",
+    "oldTown": "Hoi An old town"
+  },
+  "fridge": {
+    "title": "Grab a magnet and throw it",
+    "text": "Drag, throw, rearrange. Add a photo from your trip to see it as a magnet straight away. It stays on your device.",
+    "add": "Add your photo",
+    "off": "Magnetism off",
+    "on": "Magnetism on",
+    "tidy": "Tidy up",
+    "cursor": "Drag and throw",
+    "letter": "Letter",
+    "yours": "Your photo",
+    "added": "Your photo is on the fridge.",
+    "full": "The door already holds 6 of your photos.",
+    "failed": "This photo could not be opened. Try a JPG or PNG.",
+    "art": {
+      "lantern": "Lanterns",
+      "bridge": "Japanese Covered Bridge",
+      "bike": "Bicycle",
+      "boat": "Boat on the Hoai river",
+      "bowl": "Cao lau noodles",
+      "street": "Old town street",
+      "coffee": "Drip coffee"
+    }
+  },
+  "kinusaiga": {
+    "title": "A picture made of fabric, with no sewing",
+    "carve": "Carve the lines",
+    "carveText": "The drawing is cut into a soft board as thin grooves.",
+    "choose": "Choose the fabric",
+    "chooseText": "Each shape gets its own colour and pattern.",
+    "tuck": "Tuck it in",
+    "tuckText": "The edges are pressed into the grooves, piece by piece, until the picture is whole.",
+    "fabrics": "Try another set of fabrics",
+    "sunset": "Sunset",
+    "fullMoon": "Full moon night",
+    "morning": "Early morning",
+    "cta": "Make one yourself",
+    "picture": "Kinusaiga picture: the Japanese Covered Bridge, Hoi An"
+  },
+  "stories": {
+    "title": "Stories from Hoi An",
+    "previous": "Previous story",
+    "next": "Next story",
+    "read": "Read",
+    "close": "Close"
+  },
+  "booking": {
+    "title": "Pick a day, come and make something",
+    "what": "What would you like to make?",
+    "kinusaiga": "Kinusaiga workshop",
+    "magnet": "Photo magnet making",
+    "day": "Day",
+    "time": "Time",
+    "people": "People",
+    "guests": "{count, plural, one {# person} other {# people}}",
+    "reserve": "Reserve",
+    "done": "See you in Hoi An",
+    "prototype": "This is a prototype, so no booking has been sent.",
+    "change": "Change"
+  },
+  "footer": {
+    "note": "Prototype. Illustrations, articles and time slots are samples. Address, opening hours and contact details are still to be added."
+  }
+}

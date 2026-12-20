@@ -1,0 +1,82 @@
+.kin {
+  background: var(--deep);
+  overflow-x: clip;
+}
+.kg {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 30px 60px;
+  align-items: center;
+}
+.kg svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.kg > div:first-child {
+  position: relative;
+  z-index: 1;
+}
+#board {
+  pointer-events: none;
+}
+.steps {
+  margin: 22px 0;
+  display: grid;
+  gap: 14px;
+}
+.steps li {
+  padding: 12px 16px;
+  border-radius: 14px;
+  transition:
+    background 0.4s,
+    color 0.4s;
+}
+.steps li.on {
+  background: var(--must);
+  color: var(--deep);
+}
+.sets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 24px;
+}
+.sets button {
+  font-size: 15px;
+  padding: 10px 16px;
+  background: var(--green);
+  color: var(--cream);
+}
+.sets button[aria-pressed="true"] {
+  background: var(--cream);
+  color: var(--deep);
+}
+.pc {
+  stroke: var(--deep);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.gr {
+  fill: none;
+  stroke: #8d6a41;
+  stroke-width: 2;
+}
+@media (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .kin {
+    height: 270vh;
+    padding-block: 0;
+  }
+  .kin > .in {
+    position: sticky;
+    top: 66px;
+    height: calc(100vh - 66px);
+    display: grid;
+    align-items: center;
+  }
+}
+@media (max-width: 899px) {
+  .kg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,24 @@
+@import "tailwindcss";
+/* One file per section. They sit in layers so Tailwind utilities can override them. */
+@import "./base.css" layer(base);
+@import "./header.css" layer(components);
+@import "./hero.css" layer(components);
+@import "./marquee.css" layer(components);
+@import "./fridge.css" layer(components);
+@import "./kinusaiga.css" layer(components);
+@import "./stories.css" layer(components);
+@import "./booking.css" layer(components);
+@import "./footer.css" layer(components);
+@import "./overlays.css" layer(components);
+
+/* Brand colours as Tailwind names: bg-mustard, text-cream, ... (values live in base.css) */
+@theme inline {
+  --color-deep: var(--deep);
+  --color-green: var(--green);
+  --color-ground: var(--ground);
+  --color-mustard: var(--must);
+  --color-cream: var(--cream);
+  --color-lantern: var(--red);
+  --font-sans: var(--font-be-vietnam);
+  --font-logo: var(--font-lemonada);
+}
