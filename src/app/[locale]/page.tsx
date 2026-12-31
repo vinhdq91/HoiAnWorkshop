@@ -3,6 +3,7 @@ import { Fridge } from "@/components/Fridge";
 import { Hero } from "@/components/Hero";
 import { Kinusaiga } from "@/components/Kinusaiga";
 import { Marquee } from "@/components/Marquee";
+import { Showcase } from "@/components/Showcase";
 import { Stories } from "@/components/Stories";
 
 /** The homepage. Sections are independent: reorder or remove lines to change the layout. */
@@ -11,7 +12,7 @@ export default function HomePage() {
     <main id="top">
       <Hero />
       <Marquee />
-      <Fridge />
+      <Fridge top={<Showcase />} />
       <Kinusaiga />
       <Stories />
       <Booking />

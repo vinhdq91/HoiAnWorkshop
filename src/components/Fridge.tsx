@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from "react";
 import type { FridgeWorld } from "@/lib/fridge-world";
 
 const PHOTOS = ["lantern", "bridge", "bike", "boat", "bowl", "street", "coffee"] as const;
@@ -15,7 +15,8 @@ const LETTERS = [
 ];
 const MAX_UPLOADS = 6;
 
-export function Fridge() {
+/** `top` is shown above the title, inside the magnet section. */
+export function Fridge({ top }: { top?: ReactNode }) {
   const t = useTranslations("fridge");
   const door = useRef<HTMLDivElement>(null);
   const world = useRef<FridgeWorld | null>(null);
@@ -67,6 +68,7 @@ export function Fridge() {
   return (
     <section className="band mag" id="magnet">
       <div className="in">
+        {top}
         <div className="head">
           <h2>{t("title")}</h2>
           <div>

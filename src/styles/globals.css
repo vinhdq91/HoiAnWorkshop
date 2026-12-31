@@ -5,6 +5,7 @@
 @import "./hero.css" layer(components);
 @import "./marquee.css" layer(components);
 @import "./fridge.css" layer(components);
+@import "./showcase.css" layer(components);
 @import "./kinusaiga.css" layer(components);
 @import "./stories.css" layer(components);
 @import "./booking.css" layer(components);
