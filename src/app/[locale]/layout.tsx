@@ -10,6 +10,7 @@ import { LanguageWipe } from "@/components/LanguageWipe";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next"
+<SpeedInsights />
 
 const body = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
