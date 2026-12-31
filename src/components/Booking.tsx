@@ -1,22 +1,20 @@
 "use client";
 
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type FormEvent, type ReactNode } from "react";
+import { book, type BookingResult } from "@/app/actions/book";
+import { bookableDays, DAYS_AHEAD, MAX_PEOPLE, TIMES, todayInHoiAn } from "@/content/booking";
 import { Mark } from "./Brand";
 
-/** Sample options. Replace with the real workshops and time slots. */
-const WORKSHOPS = ["kinusaiga", "magnet"] as const;
-const TIMES = ["9:00", "14:00", "17:00"];
-const DAYS_AHEAD = 7;
-const MAX_PEOPLE = 6;
-
-const HOI_AN = "Asia/Ho_Chi_Minh";
-const todayInHoiAn = () => new Intl.DateTimeFormat("en-CA", { timeZone: HOI_AN }).format(new Date());
 const never = () => () => {};
 
-type Choice = { workshop: number; day: number; time: number; people: number };
+type Choice = { day: number; time: number; people: number };
+type Guest = { name: string; phone: string; email: string; website: string };
 // Remembered while the page is rebuilt in the other language.
-const remembered: { choice: Choice } = { choice: { workshop: 0, day: 0, time: 1, people: 2 } };
+const remembered: { choice: Choice; guest: Guest } = {
+  choice: { day: 0, time: 1, people: 2 },
+  guest: { name: "", phone: "", email: "", website: "" },
+};
 
 export function Booking() {
   const t = useTranslations("booking");
@@ -25,24 +23,28 @@ export function Booking() {
   // The date is only known in the browser, because the page itself is built ahead of time.
   const today = useSyncExternalStore<string | null>(never, todayInHoiAn, () => null);
   const [choice, setChoice] = useState(remembered.choice);
+  const [guest, setGuest] = useState(remembered.guest);
   const [reserved, setReserved] = useState(false);
+  const [error, setError] = useState<Exclude<BookingResult, "ok"> | null>(null);
+  const [sending, startSending] = useTransition();
 
   useEffect(() => {
     remembered.choice = choice;
-  }, [choice]);
+    remembered.guest = guest;
+  }, [choice, guest]);
 
   const pick = (key: keyof Choice, value: number) => {
     setChoice({ ...choice, [key]: value });
     setReserved(false);
+    setError(null);
+  };
+  const type = (key: keyof Guest, value: string) => {
+    setGuest({ ...guest, [key]: value });
+    setError(null);
   };
 
-  const days = today
-    ? Array.from({ length: DAYS_AHEAD }, (_, i) => {
-        const day = new Date(`${today}T00:00:00Z`);
-        day.setUTCDate(day.getUTCDate() + 1 + i);
-        return day;
-      })
-    : [];
+  const dates = today ? bookableDays(today) : [];
+  const days = dates.map((date) => new Date(`${date}T00:00:00Z`));
   const showDay = (day: Date | undefined, style: "short" | "long") =>
     day
       ? format.dateTime(day, {
@@ -54,7 +56,28 @@ export function Booking() {
         })
       : "…";
 
-  const workshop = t(WORKSHOPS[choice.workshop]);
+  const send = (e: FormEvent) => {
+    e.preventDefault();
+    if (sending || reserved || !dates[choice.day]) return;
+    setError(null);
+    startSending(async () => {
+      try {
+        const result = await book({
+          ...guest,
+          day: dates[choice.day],
+          time: TIMES[choice.time],
+          people: choice.people,
+          locale,
+        });
+        if (result === "ok") setReserved(true);
+        else setError(result);
+      } catch {
+        setError("failed");
+      }
+    });
+  };
+
+  const workshop = t("kinusaiga");
   const details = (
     <>
       <hr />
@@ -74,12 +97,6 @@ export function Booking() {
         <div>
           <h2>{t("title")}</h2>
           <Options
-            label={t("what")}
-            options={WORKSHOPS.map((w) => t(w))}
-            selected={choice.workshop}
-            onPick={(i) => pick("workshop", i)}
-          />
-          <Options
             label={t("day")}
             options={Array.from({ length: DAYS_AHEAD }, (_, i) => showDay(days[i], "short"))}
             selected={choice.day}
@@ -92,6 +109,21 @@ export function Booking() {
             selected={choice.people - 1}
             onPick={(i) => pick("people", i + 1)}
           />
+          <form id="booking-form" className="who" onSubmit={send}>
+            <label>
+              {t("name")}
+              <input required maxLength={80} autoComplete="name" value={guest.name} onChange={(e) => type("name", e.target.value)} />
+            </label>
+            <label>
+              {t("phone")}
+              <input required type="tel" maxLength={40} autoComplete="tel" value={guest.phone} onChange={(e) => type("phone", e.target.value)} />
+            </label>
+            <label>
+              {t("email")}
+              <input type="email" maxLength={120} autoComplete="email" value={guest.email} onChange={(e) => type("email", e.target.value)} />
+            </label>
+            <input className="trap" tabIndex={-1} autoComplete="off" aria-hidden="true" value={guest.website} onChange={(e) => type("website", e.target.value)} />
+          </form>
         </div>
         <Ticket
           reserved={reserved}
@@ -100,8 +132,13 @@ export function Booking() {
               <Mark />
               <strong>{workshop}</strong>
               {details}
-              <button className="dk" onClick={() => setReserved(true)}>
-                {t("reserve")}
+              {error && (
+                <span className="note" role="alert">
+                  {t(error)}
+                </span>
+              )}
+              <button className="dk" type="submit" form="booking-form" disabled={sending}>
+                {sending ? t("sending") : t("reserve")}
               </button>
             </>
           }
@@ -111,7 +148,7 @@ export function Booking() {
               <strong>{t("done")}</strong>
               <span>{workshop}</span>
               {details}
-              <span className="note">{t("prototype")}</span>
+              <span className="note">{t("received")}</span>
               <button className="ol" onClick={() => setReserved(false)}>
                 {t("change")}
               </button>

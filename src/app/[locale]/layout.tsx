@@ -9,6 +9,7 @@ import { Header } from "@/components/Header";
 import { LanguageWipe } from "@/components/LanguageWipe";
 import { routing } from "@/i18n/routing";
 import "@/styles/globals.css";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const body = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],

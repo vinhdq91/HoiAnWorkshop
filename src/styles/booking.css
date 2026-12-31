@@ -94,3 +94,29 @@ legend {
 .fc button {
   margin-top: auto;
 }
+.who {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 22px;
+}
+.who label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.who input {
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--deep);
+}
+.who .trap {
+  position: absolute;
+  left: -9999px;
+}

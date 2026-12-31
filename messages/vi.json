@@ -70,19 +70,24 @@
   },
   "booking": {
     "title": "Chọn một ngày, đến và tự tay làm",
-    "what": "Bạn muốn làm gì?",
     "kinusaiga": "Workshop Kinusaiga",
-    "magnet": "Làm nam châm ảnh",
     "day": "Ngày",
     "time": "Giờ",
     "people": "Số người",
     "guests": "{count} người",
     "reserve": "Giữ chỗ",
-    "done": "Hẹn gặp bạn ở Hội An",
-    "prototype": "Đây là bản thử nên chưa có lịch nào được gửi đi.",
-    "change": "Chọn lại"
+    "done": "Đã nhận yêu cầu",
+    "change": "Đặt giờ khác",
+    "name": "Tên của bạn",
+    "phone": "Điện thoại / Zalo / WhatsApp",
+    "email": "Email (không bắt buộc)",
+    "sending": "Đang gửi…",
+    "received": "Chúng tôi sẽ liên hệ để xác nhận lịch của bạn.",
+    "invalid": "Vui lòng kiểm tra tên, số điện thoại và chọn lại ngày.",
+    "duplicate": "Số điện thoại này đã đặt ngày giờ này rồi.",
+    "failed": "Xin lỗi, chưa gửi được. Vui lòng thử lại."
   },
   "footer": {
-    "note": "Bản thử nghiệm. Hình minh hoạ, bài viết và khung giờ là nội dung mẫu. Địa chỉ, giờ mở cửa và liên hệ sẽ được bổ sung."
+    "note": "Hình minh hoạ, bài viết và khung giờ là nội dung mẫu. Địa chỉ, giờ mở cửa và liên hệ sẽ được bổ sung."
   }
 }

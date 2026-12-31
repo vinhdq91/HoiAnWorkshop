@@ -70,19 +70,24 @@
   },
   "booking": {
     "title": "Pick a day, come and make something",
-    "what": "What would you like to make?",
     "kinusaiga": "Kinusaiga workshop",
-    "magnet": "Photo magnet making",
     "day": "Day",
     "time": "Time",
     "people": "People",
     "guests": "{count, plural, one {# person} other {# people}}",
     "reserve": "Reserve",
-    "done": "See you in Hoi An",
-    "prototype": "This is a prototype, so no booking has been sent.",
-    "change": "Change"
+    "done": "Request received",
+    "change": "Book another time",
+    "name": "Your name",
+    "phone": "Phone / Zalo / WhatsApp",
+    "email": "Email (optional)",
+    "sending": "Sending…",
+    "received": "We will contact you to confirm your booking.",
+    "invalid": "Please check your name and phone number, then choose a day again.",
+    "duplicate": "You already asked for this day and time with this phone number.",
+    "failed": "Sorry, we could not send your request. Please try again."
   },
   "footer": {
-    "note": "Prototype. Illustrations, articles and time slots are samples. Address, opening hours and contact details are still to be added."
+    "note": "Illustrations, articles and time slots are samples. Address, opening hours and contact details are still to be added."
   }
 }
